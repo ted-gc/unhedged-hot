@@ -54,7 +54,7 @@ export function MarketCard({ data, rank }: MarketCardProps) {
               {/* Volume */}
               {stats && (
                 <span>
-                  Vol: ${stats.totalVolume?.toLocaleString() ?? '0'}
+                  Vol: {stats.totalVolume?.toLocaleString() ?? '0'} CC
                 </span>
               )}
 

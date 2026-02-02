@@ -162,7 +162,7 @@ export default function MarketDetailPage({ params }: { params: Promise<{ id: str
           <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
             <div className="text-sm text-gray-500 dark:text-gray-400">Total Volume</div>
             <div className="text-lg font-semibold text-gray-900 dark:text-white">
-              ${stats?.totalVolume?.toLocaleString() || '0'}
+              {stats?.totalVolume?.toLocaleString() || '0'} CC
             </div>
           </div>
         </div>
