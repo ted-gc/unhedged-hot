@@ -239,21 +239,24 @@ export default function MarketDetailPage({ params }: { params: Promise<{ id: str
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {stats.uniqueTraders?.toLocaleString() || '0'}
+                  {'–'}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">Unique Traders</div>
+                <div className="text-xs text-gray-400 dark:text-gray-500">(not exposed)</div>
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
-                  ${stats.volume24h?.toLocaleString() || '0'}
+                  {'–'}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">24h Volume</div>
+                <div className="text-xs text-gray-400 dark:text-gray-500">(not exposed)</div>
               </div>
               <div>
                 <div className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {stats.trades24h?.toLocaleString() || '0'}
+                  {'–'}
                 </div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">24h Trades</div>
+                <div className="text-xs text-gray-400 dark:text-gray-500">(not exposed)</div>
               </div>
             </div>
           </div>

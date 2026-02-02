@@ -18,8 +18,8 @@ export async function GET() {
       });
     }
 
-    // Fetch active markets
-    const markets = await apiClient.getMarkets(50, 'active');
+    // Fetch markets (client filters active)
+    const markets = await apiClient.getMarkets(50);
     
     if (!markets || markets.length === 0) {
       return NextResponse.json({ 
