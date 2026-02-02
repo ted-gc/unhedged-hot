@@ -41,7 +41,7 @@ export function calculateHotScore(
 
   // Calculate metrics
   const recentTxCount = recentTxs.length;
-  const recentVolume = recentTxs.reduce((sum, tx) => sum + (tx.amount || 0), 0);
+  const recentVolume = recentTxs.reduce((sum, tx) => sum + (tx.betAmount || 0), 0);
   
   // Probability movement (volatility indicator)
   let probMovement = 0;

@@ -44,12 +44,17 @@ export interface ChartDataPoint {
 export interface Transaction {
   id: string;
   marketId: string;
-  type: string; // BUY/SELL/TRADE/UNKNOWN
-  amount: number;
-  price: number | null; // not always available
-  timestamp: string;
-  trader?: string;
+  type: string; // e.g. BET
+  betAmount: number;
+  timeWeight?: number;
   outcomeIndex?: number;
+  outcomeName?: string;
+  timestamp: string;
+  bettor?: {
+    partyId?: string;
+    username?: string;
+    avatarUrl?: string | null;
+  };
 }
 
 type MarketRaw = {
@@ -80,11 +85,13 @@ type MarketStatsRaw = {
 type TransactionRaw = {
   transactionId: string;
   marketId: string;
-  amount: string | number;
-  timestamp: string;
-  transactionType?: string;
-  bettor?: { partyId?: string };
+  bettor?: { partyId?: string; username?: string; avatarUrl?: string | null };
+  betAmount?: string | number;
+  timeWeight?: number;
   outcomeIndex?: number;
+  outcomeName?: string;
+  timestamp: string;
+  type?: string; // observed: "BET"
 };
 
 type TransactionsRaw = { transactions: TransactionRaw[] };
@@ -215,12 +222,13 @@ class UnhedgedApiClient {
       return txs.map((t) => ({
         id: t.transactionId,
         marketId: t.marketId,
-        type: (t.transactionType ?? 'TRADE').toUpperCase(),
-        amount: toNumber(t.amount, 0),
-        price: null,
-        timestamp: t.timestamp,
-        trader: t.bettor?.partyId,
+        type: String(t.type ?? 'BET').toUpperCase(),
+        betAmount: toNumber(t.betAmount, 0),
+        timeWeight: typeof t.timeWeight === 'number' ? t.timeWeight : undefined,
         outcomeIndex: t.outcomeIndex,
+        outcomeName: t.outcomeName,
+        timestamp: t.timestamp,
+        bettor: t.bettor,
       }));
     } catch (error) {
       console.error(`Error fetching transactions for market ${id}:`, error);
